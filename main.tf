@@ -1,11 +1,3 @@
-##############################################################################
-# Sandbox Environment
-# Fully self-contained: deploys stub Lambdas + Connect instance
-#
-# Phone numbers are disabled in sandbox — number pool unavailable in shared
-# account. UAT and prod will claim numbers against their own instances.
-##############################################################################
-
 terraform {
   required_version = ">= 1.5.0"
 
@@ -16,79 +8,100 @@ terraform {
     }
     archive = {
       source  = "hashicorp/archive"
-      version = "~> 2.4"
-    }
-    time = {
-      source  = "hashicorp/time"
-      version = "~> 0.9"
+      version = "~> 2.0"
     }
   }
 
-  # Uncomment once your S3 state bucket is created
-  # backend "s3" {
-  #   bucket         = "capitalrx-tfstate-sandbox"
-  #   key            = "connect/sandbox/terraform.tfstate"
-  #   region         = "us-east-1"
-  #   dynamodb_table = "terraform-state-lock"
-  #   encrypt        = true
-  # }
+  backend "s3" {
+    # Configured per-environment:
+    # terraform init -backend-config=envs/backend-<env>.hcl
+  }
 }
 
 provider "aws" {
   region  = var.aws_region
-  profile = var.aws_profile
+  profile = "connect-sandbox"
 
   default_tags {
     tags = {
-      Environment = "sandbox"
+      Environment = var.environment
+      Project     = "capitalrx"
       ManagedBy   = "terraform"
-      Project     = "capitalrx-connect"
     }
   }
 }
 
-module "lambdas" {
-  source             = "../../modules/lambdas"
-  environment        = "sandbox"
-  aws_region         = var.aws_region
-  log_retention_days = var.log_retention_days
+# ── DynamoDB ──────────────────────────────────────────────────────────────────
+# Created first — no dependencies. TFN_Lookup Lambda reads from this table.
+module "dynamodb" {
+  source      = "./modules/dynamodb"
+  environment = var.environment
 }
 
-# Phone numbers disabled in sandbox — shared account number pool unavailable.
-# UAT and prod enable this module against their own dedicated accounts.
-# module "phone_numbers" {
-#   source               = "../../modules/phone-numbers"
-#   environment          = "sandbox"
-#   connect_instance_arn = module.amazon_connect.instance_arn
-# }
+# ── S3 Buckets ────────────────────────────────────────────────────────────────
+module "s3" {
+  source      = "./modules/s3"
+  environment = var.environment
+  aws_region  = var.aws_region
+}
 
-module "amazon_connect" {
-  source = "../../modules/amazon-connect"
+# ── Kinesis Streams ───────────────────────────────────────────────────────────
+module "kinesis" {
+  source      = "./modules/kinesis"
+  environment = var.environment
+}
 
-  environment               = "sandbox"
-  aws_region                = var.aws_region
-  instance_alias            = var.instance_alias
-  identity_management_type  = var.identity_management_type
-  inbound_calls_enabled     = var.inbound_calls_enabled
-  outbound_calls_enabled    = var.outbound_calls_enabled
-  contact_lens_enabled      = var.contact_lens_enabled
-  contact_flow_logs_enabled = var.contact_flow_logs_enabled
+# ── Salesforce (SAR + Secrets Manager) ───────────────────────────────────────
+# Deploys sfInvokeAPI via AWS Serverless Application Repository.
+# Secret shell is created here — credentials filled in manually post-deploy.
+module "salesforce" {
+  source      = "./modules/salesforce"
+  environment = var.environment
 
-  # Phone numbers null in sandbox — queues will have no outbound caller ID.
-  # Populate these from module.phone_numbers outputs in UAT and prod.
-  phone_number_id_primary           = null
-  phone_number_id_secondary         = null
-  phone_number_id_tertiary          = null
-  phone_number_id_pharmacy_helpdesk = null
-  phone_number_id_commercial        = null
+  sf_host              = var.sf_host
+  sf_username          = var.sf_username
+  sf_version           = var.sf_version
+  sf_adapter_namespace = var.sf_adapter_namespace
+  sf_production        = var.sf_production
+  logging_level        = var.sf_logging_level
+}
 
-  lambda_arn_tfn_lookup                      = module.lambdas.lambda_arn_tfn_lookup
-  lambda_arn_connect_routing                 = module.lambdas.lambda_arn_connect_routing
-  lambda_arn_get_call_details                = module.lambdas.lambda_arn_get_call_details
-  lambda_arn_get_control_data                = module.lambdas.lambda_arn_get_control_data
-  lambda_arn_sf_invoke_api                   = module.lambdas.lambda_arn_sf_invoke_api
-  lambda_arn_stripe_create_cardpaymentintent = module.lambdas.lambda_arn_stripe_create_cardpaymentintent
-  lambda_arn_stripe_create_cardtoken         = module.lambdas.lambda_arn_stripe_create_cardtoken
-  lambda_arn_validate_expirationdate         = module.lambdas.lambda_arn_validate_expirationdate
-  lambda_arn_state_lookup                    = module.lambdas.lambda_arn_state_lookup
+# ── Lambda Functions ──────────────────────────────────────────────────────────
+# TFN_Lookup, connect-routing, get-control-data
+# Code lives in modules/lambda/functions/<name>/ — replace stubs before go-live.
+module "lambda" {
+  source      = "./modules/lambda"
+  environment = var.environment
+  aws_region  = var.aws_region
+
+  tfn_inventory_table_name = module.dynamodb.tfn_inventory_table_name
+  tfn_inventory_table_arn  = module.dynamodb.tfn_inventory_table_arn
+
+  depends_on = [module.dynamodb]
+}
+
+# ── AWS Connect ───────────────────────────────────────────────────────────────
+# Instance created here — no manual prerequisites.
+module "connect" {
+  source      = "./modules/connect"
+  environment = var.environment
+  aws_region  = var.aws_region
+  aws_profile = var.aws_profile
+
+  lambda_tfn_lookup       = module.lambda.tfn_lookup_arn
+  lambda_sf_invoke_api    = module.salesforce.sf_invoke_api_arn
+  lambda_connect_routing  = module.lambda.connect_routing_arn
+  lambda_get_control_data = module.lambda.get_control_data_arn
+  lambda_get_call_data    = module.lambda.get_call_data_arn
+
+  kinesis_ctr_stream_arn   = module.kinesis.ctr_stream_arn
+  kinesis_agent_stream_arn = module.kinesis.agent_stream_arn
+
+  recordings_bucket_name = module.s3.recordings_bucket_name
+  recordings_bucket_arn  = module.s3.recordings_bucket_arn
+  prompts_bucket_name    = module.s3.prompts_bucket_name
+
+  phone_numbers = var.phone_numbers
+
+  depends_on = [module.s3, module.kinesis, module.lambda, module.salesforce]
 }
