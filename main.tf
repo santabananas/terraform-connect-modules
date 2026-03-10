@@ -20,7 +20,7 @@ terraform {
 
 provider "aws" {
   region  = var.aws_region
-  profile = "connect-sandbox"
+  profile = var.aws_profile
 
   default_tags {
     tags = {
@@ -31,8 +31,15 @@ provider "aws" {
   }
 }
 
+# ── IAM: Terraform user permissions ──────────────────────────────────────────
+module "iam" {
+  source              = "./modules/iam"
+  environment         = var.environment
+  aws_region          = var.aws_region
+  terraform_user_name = var.terraform_user_name
+}
+
 # ── DynamoDB ──────────────────────────────────────────────────────────────────
-# Created first — no dependencies. TFN_Lookup Lambda reads from this table.
 module "dynamodb" {
   source      = "./modules/dynamodb"
   environment = var.environment
@@ -52,11 +59,14 @@ module "kinesis" {
 }
 
 # ── Salesforce (SAR + Secrets Manager) ───────────────────────────────────────
-# Deploys sfInvokeAPI via AWS Serverless Application Repository.
-# Secret shell is created here — credentials filled in manually post-deploy.
+# use_sar = false (staging): salesforce module skips SAR, creates only Secrets
+#                            Manager shell. sf_invoke_api_arn from tfvars is used.
+# use_sar = true  (uat/prod): salesforce module deploys full SAR stack + Secrets
+#                             Manager. Connect flows depend on module output ARN.
 module "salesforce" {
   source      = "./modules/salesforce"
   environment = var.environment
+  use_sar     = var.use_sar
 
   sf_host              = var.sf_host
   sf_username          = var.sf_username
@@ -64,11 +74,32 @@ module "salesforce" {
   sf_adapter_namespace = var.sf_adapter_namespace
   sf_production        = var.sf_production
   logging_level        = var.sf_logging_level
+
+  depends_on = [module.iam]
 }
 
-# ── Lambda Functions ──────────────────────────────────────────────────────────
-# TFN_Lookup, connect-routing, get-control-data
-# Code lives in modules/lambda/functions/<name>/ — replace stubs before go-live.
+# ── Resolve sfInvokeAPI ARN ───────────────────────────────────────────────────
+# use_sar = true  → use ARN from SAR deployment (module output)
+# use_sar = false → use ARN passed directly in tfvars (pre-existing Lambda)
+locals {
+  sf_invoke_api_arn = var.use_sar ? module.salesforce.sf_invoke_api_arn : var.sf_invoke_api_arn
+}
+# ── Service Quota Increase Requests ──────────────────────────────────────────
+# Submits increase requests after the Connect instance is created.
+# Only requests where desired value > current quota are submitted.
+module "quotas" {
+  source      = "./modules/quotas"
+  environment = var.environment
+
+  quota_concurrent_calls = var.quota_concurrent_calls
+  quota_phone_numbers    = var.quota_phone_numbers
+  quota_users            = var.quota_users
+  quota_contact_flows    = var.quota_contact_flows
+  quota_queues           = var.quota_queues
+  quota_routing_profiles = var.quota_routing_profiles
+
+  depends_on = [module.connect]
+}
 module "lambda" {
   source      = "./modules/lambda"
   environment = var.environment
@@ -81,7 +112,6 @@ module "lambda" {
 }
 
 # ── AWS Connect ───────────────────────────────────────────────────────────────
-# Instance created here — no manual prerequisites.
 module "connect" {
   source      = "./modules/connect"
   environment = var.environment
@@ -89,7 +119,7 @@ module "connect" {
   aws_profile = var.aws_profile
 
   lambda_tfn_lookup       = module.lambda.tfn_lookup_arn
-  lambda_sf_invoke_api    = module.salesforce.sf_invoke_api_arn
+  lambda_sf_invoke_api    = local.sf_invoke_api_arn
   lambda_connect_routing  = module.lambda.connect_routing_arn
   lambda_get_control_data = module.lambda.get_control_data_arn
   lambda_get_call_data    = module.lambda.get_call_data_arn
@@ -102,6 +132,8 @@ module "connect" {
   prompts_bucket_name    = module.s3.prompts_bucket_name
 
   phone_numbers = var.phone_numbers
+
+  connect_view_arn          = var.connect_view_arn
 
   depends_on = [module.s3, module.kinesis, module.lambda, module.salesforce]
 }

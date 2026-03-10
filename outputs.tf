@@ -9,14 +9,10 @@ output "connect_instance_arn" {
 output "lambda_arns" {
   value = merge(
     module.lambda.function_arns,
-    { "sfInvokeAPI" = module.salesforce.sf_invoke_api_arn }
+    { "sfInvokeAPI" = local.sf_invoke_api_arn }
   )
 }
 
-output "sf_credentials_secret_arn" {
-  description = "Populate this secret manually with Salesforce credentials post-deploy"
-  value       = module.salesforce.sf_credentials_secret_arn
-}
 
 output "tfn_inventory_table_name" {
   value = module.dynamodb.tfn_inventory_table_name
@@ -36,4 +32,14 @@ output "prompts_bucket_name" {
 
 output "claimed_phone_numbers" {
   value = module.connect.claimed_phone_numbers
+}
+
+output "quota_requests" {
+  description = "Service quota increase requests submitted this deployment"
+  value       = module.quotas.quota_requests
+}
+
+output "current_quotas" {
+  description = "Connect quota values at time of deployment"
+  value       = module.quotas.current_quotas
 }

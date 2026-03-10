@@ -1,0 +1,470 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "20bae4eb-9ff5-435d-b8f0-d4adee709777",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "20bae4eb-9ff5-435d-b8f0-d4adee709777": {
+        "position": {
+          "x": 120.8,
+          "y": 18.4
+        }
+      },
+      "cc45978f-8111-415f-8c15-a3433d09ab47": {
+        "position": {
+          "x": 1222.4,
+          "y": 1000.8
+        }
+      },
+      "679f26ca-5a24-4f3e-8ebc-93f7c00656b2": {
+        "position": {
+          "x": 120,
+          "y": 210.4
+        }
+      },
+      "2c7c355e-688c-4486-a92a-b5ee1af23846": {
+        "position": {
+          "x": 105.6,
+          "y": 367.2
+        }
+      },
+      "b768d917-f20f-4993-9f93-f037c67a13a1": {
+        "position": {
+          "x": 388,
+          "y": 888.8
+        }
+      },
+      "23abb768-91ad-442a-90bd-81cabee9dba5": {
+        "position": {
+          "x": 629.6,
+          "y": 853.6
+        }
+      },
+      "ff34ff62-99cb-4bcd-ac7b-56ed7a5afd4d": {
+        "position": {
+          "x": 862.4,
+          "y": 722.4
+        }
+      },
+      "941ac6da-f01a-44b5-afdb-50dfa66c4f40": {
+        "position": {
+          "x": 102.4,
+          "y": 686.4
+        },
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "get-call-details"
+          }
+        },
+        "dynamicMetadata": {}
+      },
+      "3354a7e0-0119-4322-b4b3-7db9e7425c92": {
+        "position": {
+          "x": 720.8,
+          "y": 90.4
+        }
+      },
+      "e985ab1d-29e4-472c-a136-af1ae93b9d47": {
+        "position": {
+          "x": 95.2,
+          "y": 1015.2
+        },
+        "parameters": {
+          "VoiceConnector": {
+            "VoiceConnectorArn": {
+              "displayName": "capitalrx-staging-gateway-1"
+            },
+            "FromUser": {
+              "useDynamic": true
+            },
+            "UserToUserInformation": {
+              "useDynamic": true
+            }
+          }
+        },
+        "useDynamicFromUser": true,
+        "useDynamicUui": true
+      },
+      "f0ac54e3-b555-4edc-bc55-50de127b4100": {
+        "position": {
+          "x": 380,
+          "y": 452.8
+        },
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "get-call-details"
+          }
+        },
+        "dynamicMetadata": {}
+      },
+      "04d6d853-5991-481d-a3fa-71cd023bbb70": {
+        "position": {
+          "x": 711.2,
+          "y": 292.8
+        },
+        "parameters": {
+          "QueueId": {
+            "displayName": "BasicQueue"
+          }
+        },
+        "queue": {
+          "text": "BasicQueue"
+        }
+      },
+      "21f84cfe-068b-4a8a-bc41-737a6658641d": {
+        "position": {
+          "x": 582.4,
+          "y": 622.4
+        },
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "55ec5294-ae0f-4d34-83fc-3b45b99d6d50",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "SUPPORT"
+          }
+        ]
+      },
+      "e84a7031-a0d4-411a-89a6-f9efb7aee535": {
+        "position": {
+          "x": 470.4,
+          "y": 180
+        },
+        "parameters": {
+          "EventHooks": {
+            "DefaultAgentUI": {
+              "displayName": "View"
+            }
+          }
+        }
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "20bae4eb-9ff5-435d-b8f0-d4adee709777",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "679f26ca-5a24-4f3e-8ebc-93f7c00656b2"
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "cc45978f-8111-415f-8c15-a3433d09ab47",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "RecordingBehavior": {
+          "RecordedParticipants": [
+            "Agent",
+            "Customer"
+          ],
+          "ScreenRecordedParticipants": [
+            "Agent"
+          ],
+          "IVRRecordingBehavior": "Enabled"
+        },
+        "AnalyticsBehavior": {
+          "Enabled": "True",
+          "AnalyticsLanguage": "en-US",
+          "AnalyticsRedactionBehavior": "Enabled",
+          "AnalyticsRedactionResults": "RedactedAndOriginal",
+          "AnalyticsRedactionMaskMode": "PII",
+          "ChannelConfiguration": {
+            "Chat": {
+              "AnalyticsModes": [
+                "ContactLens"
+              ]
+            },
+            "Voice": {
+              "AnalyticsModes": [
+                "RealTime",
+                "AutomatedInteraction"
+              ]
+            }
+          },
+          "SummaryConfiguration": {
+            "SummaryModes": [
+              "PostContact",
+              "AutomatedInteraction"
+            ]
+          },
+          "SentimentConfiguration": {
+            "Enabled": "True"
+          }
+        }
+      },
+      "Identifier": "679f26ca-5a24-4f3e-8ebc-93f7c00656b2",
+      "Type": "UpdateContactRecordingBehavior",
+      "Transitions": {
+        "NextAction": "2c7c355e-688c-4486-a92a-b5ee1af23846"
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "2c7c355e-688c-4486-a92a-b5ee1af23846",
+      "Type": "CheckOutboundCallStatus",
+      "Transitions": {
+        "NextAction": "941ac6da-f01a-44b5-afdb-50dfa66c4f40",
+        "Conditions": [
+          {
+            "NextAction": "941ac6da-f01a-44b5-afdb-50dfa66c4f40",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "CallAnswered"
+              ]
+            }
+          },
+          {
+            "NextAction": "941ac6da-f01a-44b5-afdb-50dfa66c4f40",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VoicemailBeep"
+              ]
+            }
+          },
+          {
+            "NextAction": "941ac6da-f01a-44b5-afdb-50dfa66c4f40",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VoicemailNoBeep"
+              ]
+            }
+          },
+          {
+            "NextAction": "941ac6da-f01a-44b5-afdb-50dfa66c4f40",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "NotDetected"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "941ac6da-f01a-44b5-afdb-50dfa66c4f40",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "error"
+      },
+      "Identifier": "b768d917-f20f-4993-9f93-f037c67a13a1",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "timeout"
+      },
+      "Identifier": "23abb768-91ad-442a-90bd-81cabee9dba5",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "failed"
+      },
+      "Identifier": "ff34ff62-99cb-4bcd-ac7b-56ed7a5afd4d",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "${lambda_get_call_data}",
+        "InvocationTimeLimitSeconds": "60",
+        "InvocationType": "ASYNCHRONOUS",
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Identifier": "941ac6da-f01a-44b5-afdb-50dfa66c4f40",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "e985ab1d-29e4-472c-a136-af1ae93b9d47",
+        "Errors": [
+          {
+            "NextAction": "e985ab1d-29e4-472c-a136-af1ae93b9d47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "3354a7e0-0119-4322-b4b3-7db9e7425c92",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ThirdPartyConnectionTimeLimitSeconds": "60",
+        "ContinueFlowExecution": "True",
+        "VoiceConnector": {
+          "VoiceConnectorType": "CallTransferConnector",
+          "VoiceConnectorArn": "arn:aws:chime:us-east-1:164801376595:vc/lmavsf1mphr4pbofcwqwe",
+          "ToUser": "+18632440419",
+          "FromUser": "$.ContactId",
+          "UserToUserInformation": "$.ContactId"
+        }
+      },
+      "Identifier": "e985ab1d-29e4-472c-a136-af1ae93b9d47",
+      "Type": "TransferParticipantToThirdParty",
+      "Transitions": {
+        "NextAction": "f0ac54e3-b555-4edc-bc55-50de127b4100",
+        "Errors": [
+          {
+            "NextAction": "ff34ff62-99cb-4bcd-ac7b-56ed7a5afd4d",
+            "ErrorType": "CallFailed"
+          },
+          {
+            "NextAction": "23abb768-91ad-442a-90bd-81cabee9dba5",
+            "ErrorType": "ConnectionTimeLimitExceeded"
+          },
+          {
+            "NextAction": "b768d917-f20f-4993-9f93-f037c67a13a1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "${lambda_get_call_data}",
+        "InvocationTimeLimitSeconds": "60",
+        "InvocationType": "ASYNCHRONOUS",
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Identifier": "f0ac54e3-b555-4edc-bc55-50de127b4100",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "21f84cfe-068b-4a8a-bc41-737a6658641d",
+        "Errors": [
+          {
+            "NextAction": "21f84cfe-068b-4a8a-bc41-737a6658641d",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "${queue_arn_basic}"
+      },
+      "Identifier": "04d6d853-5991-481d-a3fa-71cd023bbb70",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "3354a7e0-0119-4322-b4b3-7db9e7425c92",
+        "Errors": [
+          {
+            "NextAction": "3354a7e0-0119-4322-b4b3-7db9e7425c92",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.External.QUEUE"
+      },
+      "Identifier": "21f84cfe-068b-4a8a-bc41-737a6658641d",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "e84a7031-a0d4-411a-89a6-f9efb7aee535",
+        "Conditions": [
+          {
+            "NextAction": "e84a7031-a0d4-411a-89a6-f9efb7aee535",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "SUPPORT"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "e84a7031-a0d4-411a-89a6-f9efb7aee535",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "DefaultAgentUI": "${flow_arn_view}"
+        }
+      },
+      "Identifier": "e84a7031-a0d4-411a-89a6-f9efb7aee535",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "04d6d853-5991-481d-a3fa-71cd023bbb70",
+        "Errors": [
+          {
+            "NextAction": "04d6d853-5991-481d-a3fa-71cd023bbb70",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

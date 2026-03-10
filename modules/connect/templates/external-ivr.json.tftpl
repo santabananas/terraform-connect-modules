@@ -1,0 +1,441 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "20bae4eb-9ff5-435d-b8f0-d4adee709777",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "20bae4eb-9ff5-435d-b8f0-d4adee709777": {
+        "position": {
+          "x": 120.8,
+          "y": 18.4
+        }
+      },
+      "06a15bc5-db08-4e6f-b664-c184277d31dc": {
+        "position": {
+          "x": 123.2,
+          "y": 170.4
+        },
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "connect-routing"
+          }
+        },
+        "dynamicMetadata": {}
+      },
+      "ff34ff62-99cb-4bcd-ac7b-56ed7a5afd4d": {
+        "position": {
+          "x": 862.4,
+          "y": 722.4
+        }
+      },
+      "cc45978f-8111-415f-8c15-a3433d09ab47": {
+        "position": {
+          "x": 1222.4,
+          "y": 1000.8
+        }
+      },
+      "3354a7e0-0119-4322-b4b3-7db9e7425c92": {
+        "position": {
+          "x": 1101.6,
+          "y": 48
+        }
+      },
+      "04d6d853-5991-481d-a3fa-71cd023bbb70": {
+        "position": {
+          "x": 877.6,
+          "y": 52.8
+        },
+        "parameters": {
+          "QueueId": {
+            "displayName": "BasicQueue"
+          }
+        },
+        "queue": {
+          "text": "BasicQueue"
+        }
+      },
+      "e84a7031-a0d4-411a-89a6-f9efb7aee535": {
+        "position": {
+          "x": 824.8,
+          "y": 467.2
+        },
+        "parameters": {
+          "EventHooks": {
+            "DefaultAgentUI": {
+              "displayName": "View"
+            }
+          }
+        }
+      },
+      "0ac553f6-8d87-48ea-afef-85e4e470b534": {
+        "position": {
+          "x": 583.2,
+          "y": 482.4
+        },
+        "parameters": {
+          "Attributes": {
+            "iva_action": {
+              "useDynamic": true
+            },
+            "iva_routing_type": {
+              "useDynamic": true
+            },
+            "iva_routing_queue": {
+              "useDynamic": true
+            },
+            "iva_routing_priority": {
+              "useDynamic": true
+            },
+            "iva_routing_language": {
+              "useDynamic": true
+            },
+            "iva_routing_agent_id": {
+              "useDynamic": true
+            },
+            "iva_routing_pharmacy_name": {
+              "useDynamic": true
+            },
+            "iva_routing_pharmacy_type": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "iva_action",
+          "iva_routing_type",
+          "iva_routing_queue",
+          "iva_routing_priority",
+          "iva_routing_language",
+          "iva_routing_agent_id",
+          "iva_routing_pharmacy_name",
+          "iva_routing_pharmacy_type"
+        ]
+      },
+      "23abb768-91ad-442a-90bd-81cabee9dba5": {
+        "position": {
+          "x": 629.6,
+          "y": 853.6
+        }
+      },
+      "b768d917-f20f-4993-9f93-f037c67a13a1": {
+        "position": {
+          "x": 388,
+          "y": 888.8
+        }
+      },
+      "679f26ca-5a24-4f3e-8ebc-93f7c00656b2": {
+        "position": {
+          "x": 121.6,
+          "y": 348
+        }
+      },
+      "f9c6e5e4-3c63-4c03-adfc-636530559b50": {
+        "position": {
+          "x": 367.2,
+          "y": 484.8
+        },
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "get-control-data"
+          }
+        },
+        "dynamicMetadata": {}
+      },
+      "e985ab1d-29e4-472c-a136-af1ae93b9d47": {
+        "position": {
+          "x": 115.2,
+          "y": 504.8
+        },
+        "parameters": {
+          "VoiceConnector": {
+            "VoiceConnectorArn": {
+              "displayName": "capitalrx-staging-gateway-1"
+            },
+            "ToUser": {
+              "useDynamic": true
+            },
+            "FromUser": {
+              "useDynamic": true
+            },
+            "UserToUserInformation": {
+              "useDynamic": true
+            }
+          }
+        },
+        "useDynamicToUser": true,
+        "useDynamicFromUser": true,
+        "useDynamicUui": true
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "20bae4eb-9ff5-435d-b8f0-d4adee709777",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "06a15bc5-db08-4e6f-b664-c184277d31dc"
+      }
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "${lambda_connect_routing}",
+        "InvocationTimeLimitSeconds": "3",
+        "InvocationType": "SYNCHRONOUS",
+        "ResponseValidation": {
+          "ResponseType": "JSON"
+        }
+      },
+      "Identifier": "06a15bc5-db08-4e6f-b664-c184277d31dc",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "679f26ca-5a24-4f3e-8ebc-93f7c00656b2",
+        "Errors": [
+          {
+            "NextAction": "679f26ca-5a24-4f3e-8ebc-93f7c00656b2",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "failed"
+      },
+      "Identifier": "ff34ff62-99cb-4bcd-ac7b-56ed7a5afd4d",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "cc45978f-8111-415f-8c15-a3433d09ab47",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {},
+      "Identifier": "3354a7e0-0119-4322-b4b3-7db9e7425c92",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "${queue_arn_basic}"
+      },
+      "Identifier": "04d6d853-5991-481d-a3fa-71cd023bbb70",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "3354a7e0-0119-4322-b4b3-7db9e7425c92",
+        "Errors": [
+          {
+            "NextAction": "3354a7e0-0119-4322-b4b3-7db9e7425c92",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "DefaultAgentUI": "${flow_arn_view}"
+        }
+      },
+      "Identifier": "e84a7031-a0d4-411a-89a6-f9efb7aee535",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "04d6d853-5991-481d-a3fa-71cd023bbb70",
+        "Errors": [
+          {
+            "NextAction": "04d6d853-5991-481d-a3fa-71cd023bbb70",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "iva_action": "$.External.action",
+          "iva_routing_type": "$.External.routing_type",
+          "iva_routing_queue": "$.External.routing_queue",
+          "iva_routing_priority": "$.External.routing_priority",
+          "iva_routing_language": "$.External.routing_language",
+          "iva_routing_agent_id": "$.External.routing_agent_id",
+          "iva_routing_pharmacy_name": "$.External.routing_pharmacy_name",
+          "iva_routing_pharmacy_type": "$.External.routing_pharmacy_type"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "0ac553f6-8d87-48ea-afef-85e4e470b534",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "e84a7031-a0d4-411a-89a6-f9efb7aee535",
+        "Errors": [
+          {
+            "NextAction": "e84a7031-a0d4-411a-89a6-f9efb7aee535",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "timeout"
+      },
+      "Identifier": "23abb768-91ad-442a-90bd-81cabee9dba5",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "error"
+      },
+      "Identifier": "b768d917-f20f-4993-9f93-f037c67a13a1",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+        "Errors": [
+          {
+            "NextAction": "cc45978f-8111-415f-8c15-a3433d09ab47",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "RecordingBehavior": {
+          "RecordedParticipants": [
+            "Agent",
+            "Customer"
+          ],
+          "ScreenRecordedParticipants": [
+            "Agent"
+          ],
+          "IVRRecordingBehavior": "Enabled"
+        },
+        "AnalyticsBehavior": {
+          "Enabled": "True",
+          "AnalyticsLanguage": "en-US",
+          "AnalyticsRedactionBehavior": "Enabled",
+          "AnalyticsRedactionResults": "RedactedAndOriginal",
+          "AnalyticsRedactionMaskMode": "PII",
+          "ChannelConfiguration": {
+            "Chat": {
+              "AnalyticsModes": [
+                "ContactLens"
+              ]
+            },
+            "Voice": {
+              "AnalyticsModes": [
+                "RealTime",
+                "AutomatedInteraction"
+              ]
+            }
+          },
+          "SummaryConfiguration": {
+            "SummaryModes": [
+              "PostContact",
+              "AutomatedInteraction"
+            ]
+          },
+          "SentimentConfiguration": {
+            "Enabled": "True"
+          }
+        }
+      },
+      "Identifier": "679f26ca-5a24-4f3e-8ebc-93f7c00656b2",
+      "Type": "UpdateContactRecordingBehavior",
+      "Transitions": {
+        "NextAction": "e985ab1d-29e4-472c-a136-af1ae93b9d47"
+      }
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "${lambda_get_control_data}",
+        "InvocationTimeLimitSeconds": "3",
+        "InvocationType": "SYNCHRONOUS",
+        "ResponseValidation": {
+          "ResponseType": "JSON"
+        }
+      },
+      "Identifier": "f9c6e5e4-3c63-4c03-adfc-636530559b50",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "0ac553f6-8d87-48ea-afef-85e4e470b534",
+        "Errors": [
+          {
+            "NextAction": "0ac553f6-8d87-48ea-afef-85e4e470b534",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ThirdPartyConnectionTimeLimitSeconds": "60",
+        "ContinueFlowExecution": "True",
+        "VoiceConnector": {
+          "VoiceConnectorType": "CallTransferConnector",
+          "VoiceConnectorArn": "arn:aws:chime:us-east-1:164801376595:vc/lmavsf1mphr4pbofcwqwe",
+          "ToUser": "$.External.available_phone",
+          "FromUser": "$.External.routing_data",
+          "UserToUserInformation": "$.External.routing_data"
+        }
+      },
+      "Identifier": "e985ab1d-29e4-472c-a136-af1ae93b9d47",
+      "Type": "TransferParticipantToThirdParty",
+      "Transitions": {
+        "NextAction": "f9c6e5e4-3c63-4c03-adfc-636530559b50",
+        "Errors": [
+          {
+            "NextAction": "f9c6e5e4-3c63-4c03-adfc-636530559b50",
+            "ErrorType": "CallFailed"
+          },
+          {
+            "NextAction": "f9c6e5e4-3c63-4c03-adfc-636530559b50",
+            "ErrorType": "ConnectionTimeLimitExceeded"
+          },
+          {
+            "NextAction": "f9c6e5e4-3c63-4c03-adfc-636530559b50",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

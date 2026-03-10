@@ -1,0 +1,280 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "feb39fe9-0158-4b7a-859f-ad45cf8bb1f0",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": -203.2,
+      "y": 24
+    },
+    "ActionMetadata": {
+      "8dfeb618-9776-4bf6-a091-0a88208d7615": {
+        "position": {
+          "x": 1744,
+          "y": 212
+        }
+      },
+      "feb39fe9-0158-4b7a-859f-ad45cf8bb1f0": {
+        "position": {
+          "x": 12,
+          "y": 14.4
+        }
+      },
+      "51913963-ad72-48fc-982b-ba44fb089550": {
+        "position": {
+          "x": 1429.6,
+          "y": 37.6
+        },
+        "dynamicParams": []
+      },
+      "9b867048-24c8-4307-bd0c-f188116dd300": {
+        "position": {
+          "x": 1433.6,
+          "y": 326.4
+        },
+        "dynamicParams": []
+      },
+      "7e3690c5-efeb-4a5b-84e3-b41529e7ca7e": {
+        "position": {
+          "x": 16,
+          "y": 204.8
+        }
+      },
+      "c890c52d-6380-4898-9171-c287b0122de2": {
+        "position": {
+          "x": 573.6,
+          "y": 177.6
+        },
+        "conditionMetadata": [
+          {
+            "id": "46bba572-6da7-4d7e-8045-1eef2a8aac15",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "$.StoredCustomerInput"
+          }
+        ]
+      },
+      "06764f79-2fbe-4a2a-86ee-01ab047cf087": {
+        "position": {
+          "x": 284.8,
+          "y": 293.6
+        }
+      },
+      "Get NPI Code": {
+        "position": {
+          "x": 299.2,
+          "y": 22.4
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "8dfeb618-9776-4bf6-a091-0a88208d7615",
+      "Type": "EndFlowModuleExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "feb39fe9-0158-4b7a-859f-ad45cf8bb1f0",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "7e3690c5-efeb-4a5b-84e3-b41529e7ca7e"
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "Auth": "true"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "51913963-ad72-48fc-982b-ba44fb089550",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "8dfeb618-9776-4bf6-a091-0a88208d7615",
+        "Errors": [
+          {
+            "NextAction": "8dfeb618-9776-4bf6-a091-0a88208d7615",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "Auth": "false"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "9b867048-24c8-4307-bd0c-f188116dd300",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "8dfeb618-9776-4bf6-a091-0a88208d7615",
+        "Errors": [
+          {
+            "NextAction": "8dfeb618-9776-4bf6-a091-0a88208d7615",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "RecordingBehavior": {
+          "RecordedParticipants": [
+            "Agent",
+            "Customer"
+          ],
+          "IVRRecordingBehavior": "Disabled"
+        },
+        "AnalyticsBehavior": {
+          "Enabled": "True",
+          "AnalyticsLanguage": "en-US",
+          "AnalyticsRedactionBehavior": "Disabled",
+          "AnalyticsRedactionResults": "RedactedAndOriginal",
+          "ChannelConfiguration": {
+            "Chat": {
+              "AnalyticsModes": []
+            },
+            "Voice": {
+              "AnalyticsModes": [
+                "RealTime"
+              ]
+            }
+          },
+          "SummaryConfiguration": {
+            "SummaryModes": [
+              "PostContact"
+            ]
+          },
+          "SentimentConfiguration": {
+            "Enabled": "True"
+          }
+        }
+      },
+      "Identifier": "7e3690c5-efeb-4a5b-84e3-b41529e7ca7e",
+      "Type": "UpdateContactRecordingBehavior",
+      "Transitions": {
+        "NextAction": "Get NPI Code"
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.NPI_Number"
+      },
+      "Identifier": "c890c52d-6380-4898-9171-c287b0122de2",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "9b867048-24c8-4307-bd0c-f188116dd300",
+        "Conditions": [
+          {
+            "NextAction": "51913963-ad72-48fc-982b-ba44fb089550",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "$.StoredCustomerInput"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "9b867048-24c8-4307-bd0c-f188116dd300",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LoopCount": "2"
+      },
+      "Identifier": "06764f79-2fbe-4a2a-86ee-01ab047cf087",
+      "Type": "Loop",
+      "Transitions": {
+        "NextAction": "9b867048-24c8-4307-bd0c-f188116dd300",
+        "Conditions": [
+          {
+            "NextAction": "Get NPI Code",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ContinueLooping"
+              ]
+            }
+          },
+          {
+            "NextAction": "9b867048-24c8-4307-bd0c-f188116dd300",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "DoneLooping"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "9b867048-24c8-4307-bd0c-f188116dd300",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Please Enter your NPI Number followed by the pound key",
+        "DTMFConfiguration": {
+          "DisableCancelKey": "False",
+          "InputTerminationSequence": "#",
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "CustomValidation": {
+            "MaximumLength": "10"
+          }
+        }
+      },
+      "Identifier": "Get NPI Code",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "c890c52d-6380-4898-9171-c287b0122de2",
+        "Errors": [
+          {
+            "NextAction": "06764f79-2fbe-4a2a-86ee-01ab047cf087",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ],
+  "Settings": {
+    "InputParameters": [],
+    "OutputParameters": [],
+    "Transitions": [
+      {
+        "DisplayName": "Success",
+        "ReferenceName": "Success",
+        "Description": ""
+      },
+      {
+        "DisplayName": "Error",
+        "ReferenceName": "Error",
+        "Description": ""
+      }
+    ]
+  }
+}

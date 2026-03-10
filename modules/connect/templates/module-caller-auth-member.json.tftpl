@@ -1,0 +1,361 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "4cef405a-a058-4e13-a25c-617f74d94b03",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": -85.6,
+      "y": 20
+    },
+    "ActionMetadata": {
+      "4cef405a-a058-4e13-a25c-617f74d94b03": {
+        "position": {
+          "x": 70.4,
+          "y": -32.8
+        }
+      },
+      "e7effb85-a46a-40a9-a797-d5f388187e9b": {
+        "position": {
+          "x": 70.4,
+          "y": 152
+        }
+      },
+      "Get DOB": {
+        "position": {
+          "x": 351.2,
+          "y": 23.2
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      },
+      "36457359-04fb-45c2-9fa3-ee0c6d42a18a": {
+        "position": {
+          "x": 368.8,
+          "y": 255.2
+        }
+      },
+      "Get ZIP Code": {
+        "position": {
+          "x": 838.4,
+          "y": 208
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      },
+      "46eed4ca-ca15-4f40-bcbe-4999979fb5d3": {
+        "position": {
+          "x": 1496.8,
+          "y": 272.8
+        },
+        "dynamicParams": []
+      },
+      "d50b7f59-dc38-4440-9489-8cb749d36e1d": {
+        "position": {
+          "x": 1798.4,
+          "y": 159.2
+        }
+      },
+      "33608652-2b48-45cb-8c33-c662b4e47d5a": {
+        "position": {
+          "x": 612,
+          "y": 29.6
+        },
+        "conditionMetadata": [
+          {
+            "id": "da5b68b0-c631-4149-ac26-4c47418921f1",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "$.StoredCustomerInput"
+          }
+        ]
+      },
+      "dfbb37de-a2a1-4b23-aa7f-32739c1e912b": {
+        "position": {
+          "x": 1069.6,
+          "y": 161.6
+        },
+        "conditionMetadata": [
+          {
+            "id": "d8b64520-7dbb-4623-8e8a-ed3fbb17b8cf",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "$.StoredCustomerInput"
+          }
+        ]
+      },
+      "9476aee0-1216-4b46-b0a9-73ea7c396c0b": {
+        "position": {
+          "x": 1484,
+          "y": -15.2
+        },
+        "dynamicParams": []
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "4cef405a-a058-4e13-a25c-617f74d94b03",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "e7effb85-a46a-40a9-a797-d5f388187e9b"
+      }
+    },
+    {
+      "Parameters": {
+        "RecordingBehavior": {
+          "RecordedParticipants": [
+            "Agent",
+            "Customer"
+          ],
+          "IVRRecordingBehavior": "Disabled"
+        },
+        "AnalyticsBehavior": {
+          "Enabled": "True",
+          "AnalyticsLanguage": "en-US",
+          "AnalyticsRedactionBehavior": "Disabled",
+          "AnalyticsRedactionResults": "RedactedAndOriginal",
+          "ChannelConfiguration": {
+            "Chat": {
+              "AnalyticsModes": []
+            },
+            "Voice": {
+              "AnalyticsModes": [
+                "RealTime"
+              ]
+            }
+          },
+          "SummaryConfiguration": {
+            "SummaryModes": [
+              "PostContact"
+            ]
+          },
+          "SentimentConfiguration": {
+            "Enabled": "True"
+          }
+        }
+      },
+      "Identifier": "e7effb85-a46a-40a9-a797-d5f388187e9b",
+      "Type": "UpdateContactRecordingBehavior",
+      "Transitions": {
+        "NextAction": "Get DOB"
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Please Enter your date of birth followed by the pound key",
+        "DTMFConfiguration": {
+          "DisableCancelKey": "False",
+          "InputTerminationSequence": "#",
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "CustomValidation": {
+            "MaximumLength": "10"
+          }
+        }
+      },
+      "Identifier": "Get DOB",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "33608652-2b48-45cb-8c33-c662b4e47d5a",
+        "Errors": [
+          {
+            "NextAction": "36457359-04fb-45c2-9fa3-ee0c6d42a18a",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LoopCount": "2"
+      },
+      "Identifier": "36457359-04fb-45c2-9fa3-ee0c6d42a18a",
+      "Type": "Loop",
+      "Transitions": {
+        "NextAction": "46eed4ca-ca15-4f40-bcbe-4999979fb5d3",
+        "Conditions": [
+          {
+            "NextAction": "Get DOB",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ContinueLooping"
+              ]
+            }
+          },
+          {
+            "NextAction": "46eed4ca-ca15-4f40-bcbe-4999979fb5d3",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "DoneLooping"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "46eed4ca-ca15-4f40-bcbe-4999979fb5d3",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Please Enter your Zip Code followed by the pound key",
+        "DTMFConfiguration": {
+          "DisableCancelKey": "False",
+          "InputTerminationSequence": "#",
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "CustomValidation": {
+            "MaximumLength": "10"
+          }
+        }
+      },
+      "Identifier": "Get ZIP Code",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "dfbb37de-a2a1-4b23-aa7f-32739c1e912b",
+        "Errors": [
+          {
+            "NextAction": "46eed4ca-ca15-4f40-bcbe-4999979fb5d3",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "Auth": "false"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "46eed4ca-ca15-4f40-bcbe-4999979fb5d3",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "d50b7f59-dc38-4440-9489-8cb749d36e1d",
+        "Errors": [
+          {
+            "NextAction": "d50b7f59-dc38-4440-9489-8cb749d36e1d",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "d50b7f59-dc38-4440-9489-8cb749d36e1d",
+      "Type": "EndFlowModuleExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.Dob"
+      },
+      "Identifier": "33608652-2b48-45cb-8c33-c662b4e47d5a",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Get ZIP Code",
+        "Conditions": [
+          {
+            "NextAction": "9476aee0-1216-4b46-b0a9-73ea7c396c0b",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "$.StoredCustomerInput"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Get ZIP Code",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.Zip"
+      },
+      "Identifier": "dfbb37de-a2a1-4b23-aa7f-32739c1e912b",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "46eed4ca-ca15-4f40-bcbe-4999979fb5d3",
+        "Conditions": [
+          {
+            "NextAction": "9476aee0-1216-4b46-b0a9-73ea7c396c0b",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "$.StoredCustomerInput"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "46eed4ca-ca15-4f40-bcbe-4999979fb5d3",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "Auth": "true"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "9476aee0-1216-4b46-b0a9-73ea7c396c0b",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "d50b7f59-dc38-4440-9489-8cb749d36e1d",
+        "Errors": [
+          {
+            "NextAction": "d50b7f59-dc38-4440-9489-8cb749d36e1d",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ],
+  "Settings": {
+    "InputParameters": [],
+    "OutputParameters": [],
+    "Transitions": [
+      {
+        "DisplayName": "Success",
+        "ReferenceName": "Success",
+        "Description": ""
+      },
+      {
+        "DisplayName": "Error",
+        "ReferenceName": "Error",
+        "Description": ""
+      }
+    ]
+  }
+}

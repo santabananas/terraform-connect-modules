@@ -1,0 +1,71 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "e347f502-b4aa-42f9-820d-4b3bcfbae597",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "05553da8-3961-4236-bb34-c942cb8f13e4": {
+        "position": {
+          "x": 811.2,
+          "y": 248.8
+        }
+      },
+      "e347f502-b4aa-42f9-820d-4b3bcfbae597": {
+        "position": {
+          "x": 223.2,
+          "y": 139.2
+        },
+        "parameters": {
+          "ViewResource": {
+            "Id": {
+              "displayName": "Details"
+            }
+          },
+          "InvocationTimeLimitSeconds": {
+            "unit": 60
+          }
+        }
+      }
+    },
+    "Annotations": []
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "05553da8-3961-4236-bb34-c942cb8f13e4",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "ViewResource": {
+          "Id": "${connect_view_arn}"
+        },
+        "InvocationTimeLimitSeconds": "3600",
+        "ViewData": {}
+      },
+      "Identifier": "e347f502-b4aa-42f9-820d-4b3bcfbae597",
+      "Type": "ShowView",
+      "Transitions": {
+        "NextAction": "05553da8-3961-4236-bb34-c942cb8f13e4",
+        "Errors": [
+          {
+            "NextAction": "05553da8-3961-4236-bb34-c942cb8f13e4",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "05553da8-3961-4236-bb34-c942cb8f13e4",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "05553da8-3961-4236-bb34-c942cb8f13e4",
+            "ErrorType": "TimeLimitExceeded"
+          }
+        ]
+      }
+    }
+  ]
+}
